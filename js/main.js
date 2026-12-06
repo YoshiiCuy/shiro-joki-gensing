@@ -31,7 +31,7 @@ function hydrateIcons() {
 /* ---------- Kontak ---------- */
 function contactHref() {
   if (CONTACT.WHATSAPP_NUMBER) {
-    const msg = encodeURIComponent('Halo admin SHIRO, saya ingin bertanya tentang pricelist joki Genshin Impact.');
+    const msg = encodeURIComponent('Hallo min, saya ingin bertanya tentang pricelist joki Genshin Impact. :v');
     return `https://wa.me/${CONTACT.WHATSAPP_NUMBER}?text=${msg}`;
   }
   return CONTACT.CONTACT_URL || '';
