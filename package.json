@@ -1,0 +1,12 @@
+{
+  "name": "shiro-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website pricelist publik SHIRO — Genshin Impact Joki Service",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve -l 3000 .",
+    "start": "npx --yes serve -l 3000 .",
+    "verify": "node scripts/verify-data.mjs"
+  }
+}

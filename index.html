@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SHIRO — Genshin Impact Joki Service</title>
+  <meta name="description" content="SHIRO menyediakan layanan joki Genshin Impact dengan pricelist transparan, pilihan layanan lengkap, dan informasi pemesanan yang jelas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SHIRO — Genshin Impact Joki Service">
+  <meta property="og:description" content="SHIRO menyediakan layanan joki Genshin Impact dengan pricelist transparan, pilihan layanan lengkap, dan informasi pemesanan yang jelas.">
+  <meta property="og:image" content="public/images/icon-catshiro-512.png">
+  <meta name="theme-color" content="#0C1B33">
+  <link rel="icon" type="image/png" href="public/images/icon-catshiro.png">
+  <link rel="apple-touch-icon" href="public/images/icon-catshiro-512.png">
+  <link rel="preload" href="public/fonts/vag-rounded-next-bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="SHIRO — beranda">
+        <img src="public/images/icon-catshiro.png" alt="" width="36" height="36">
+        <span class="brand-word">SHIRO</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#pricelist" data-nav="pricelist">Pricelist</a></li>
+        <li><a href="#event" data-nav="event">Event</a></li>
+        <li><a href="#terms" data-nav="terms">Terms &amp; Conditions</a></li>
+        <li><a href="#testimoni" data-nav="testimoni">Testimoni</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+          <span id="theme-icon" data-icon="sun" data-size="20"></span>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
+          <span data-icon="menu" data-size="20"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="container">
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#pricelist" data-nav="pricelist">Pricelist</a></li>
+        <li><a href="#event" data-nav="event">Event</a></li>
+        <li><a href="#terms" data-nav="terms">Terms &amp; Conditions</a></li>
+        <li><a href="#testimoni" data-nav="testimoni">Testimoni</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="hero-logos">
+            <img src="public/images/logo-genshin.png" alt="Logo Genshin Impact" height="46" width="127">
+            <img src="public/images/logo-hoyoverse.png" alt="Logo HoYoverse" height="46" width="121">
+            <img src="public/images/logo-geforcenow.png" alt="Logo NVIDIA GeForce NOW" height="40" width="150">
+          </div>
+          <h1 id="hero-title" class="hero-title">SHIRO STORE :v</h1>
+          <p class="hero-sub">Genshin Impact Joki Service</p>
+          <p class="hero-tagline">“Your Progress, Our Priority.”</p>
+          <p class="hero-desc">Layanan joki Genshin Impact dengan daftar harga transparan, pengerjaan terorganisasi, dan pelayanan yang mengutamakan keamanan akun.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#pricelist">
+              Explore Pricelist <span data-icon="arrow-right" data-size="18"></span>
+            </a>
+            <a class="btn btn-ghost" data-contact hidden>
+              <span data-icon="message-circle" data-size="18"></span> Contact Admin
+            </a>
+          </div>
+          <p class="hero-hours"><span data-icon="clock" data-size="16"></span> Admin online 07.00–23.00 WIB</p>
+        </div>
+
+        <div class="hero-panel" data-reveal>
+          <p class="hero-panel-title">Pilih kategori langsung</p>
+          <div class="hero-cats" id="hero-cats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT -->
+    <section class="section" id="event" aria-labelledby="event-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Event</p>
+          <h2 id="event-title" class="section-title">Event Terbaru</h2>
+        </header>
+        <div id="event-body" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- PRICELIST -->
+    <section class="section section-alt" id="pricelist" aria-labelledby="pricelist-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Pricelist</p>
+          <h2 id="pricelist-title" class="section-title">Daftar Harga Joki</h2>
+          <p class="section-lead">Semua harga dalam Rupiah. Gunakan pencarian atau pilih kategori untuk melihat rincian harga.</p>
+        </header>
+
+        <div class="search-wrap" data-reveal>
+          <label class="sr-only" for="search">Cari layanan</label>
+          <span class="search-icon" data-icon="search" data-size="18"></span>
+          <input id="search" class="search-input" type="search" placeholder="Cari region, item, atau kategori…" autocomplete="off" spellcheck="false">
+          <button id="search-clear" class="search-clear" type="button" aria-label="Hapus pencarian" hidden>
+            <span data-icon="x" data-size="16"></span>
+          </button>
+        </div>
+
+        <div id="search-results" class="search-results" aria-live="polite" hidden></div>
+
+        <div id="pricelist-body">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Kategori pricelist" data-reveal></div>
+          <div id="panels" class="panels" data-reveal></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STELLAR CARD -->
+    <section class="section" id="stellar" aria-labelledby="stellar-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Loyalty</p>
+          <h2 id="stellar-title" class="section-title">Stellar Card</h2>
+          <p class="section-lead">Kumpulkan stamp dari setiap pembelian untuk mendapatkan potongan harga. Stellar Card juga bisa didapatkan dengan mengisi testimoni.</p>
+        </header>
+        <div class="stellar-grid" id="stellar-body" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- TERMS -->
+    <section class="section section-alt" id="terms" aria-labelledby="terms-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Ketentuan</p>
+          <h2 id="terms-title" class="section-title">Terms &amp; Conditions</h2>
+        </header>
+        <div class="terms-grid" id="terms-body" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="section" id="testimoni" aria-labelledby="testimoni-title">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <div>
+            <p class="eyebrow">Testimoni</p>
+            <h2 id="testimoni-title" class="section-title">Cerita dari Pelanggan</h2>
+            <p class="section-lead">Lihat pengalaman pelanggan SHIRO yang telah dikumpulkan di satu halaman.</p>
+            <p class="reward"><span data-icon="ticket" data-size="18"></span> Isi testimoni kamu, dan dapatkan <strong>Stellar Card</strong>.</p>
+          </div>
+          <a class="btn btn-primary" href="https://padlet.com/yoshiiCuy/shiro_testimoni" target="_blank" rel="noopener noreferrer">
+            Lihat Testimoni <span data-icon="external-link" data-size="18"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="cta-band cta-contact" data-reveal>
+          <div>
+            <p class="eyebrow">Pemesanan</p>
+            <h2 id="contact-title" class="section-title">Hubungi Admin</h2>
+            <p class="section-lead">Pesan melalui admin SHIRO. Admin online setiap hari pukul 07.00–23.00 WIB.</p>
+            <p class="muted" id="contact-note">Kontak admin akan segera tersedia.</p>
+            <ul class="social-links" id="social-links" hidden></ul>
+          </div>
+          <a class="btn btn-primary" data-contact hidden>
+            <span data-icon="message-circle" data-size="18"></span> Contact Admin
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home">
+          <img src="public/images/icon-catshiro.png" alt="" width="36" height="36">
+          <span class="brand-word">SHIRO</span>
+        </a>
+        <p>Layanan joki Genshin Impact dengan pricelist transparan dan pengerjaan terorganisasi.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <a href="#pricelist">Pricelist</a>
+        <a href="#event">Event</a>
+        <a href="#stellar">Stellar Card</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+        <a href="#testimoni">Testimoni</a>
+      </nav>
+      <div class="footer-meta">
+        <p class="footer-hours"><span data-icon="clock" data-size="16"></span> Admin: <span id="admin-hours"></span></p>
+        <button class="link-btn" id="theme-reset" type="button" hidden>
+          <span data-icon="refresh-cw" data-size="14"></span> Ikuti jadwal tema WIB
+        </button>
+        <p class="copyright">© <span id="year"></span> SHIRO. Hak cipta dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="fab" type="button" aria-label="Kembali ke atas" hidden>
+    <span data-icon="arrow-up" data-size="20"></span>
+  </button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
