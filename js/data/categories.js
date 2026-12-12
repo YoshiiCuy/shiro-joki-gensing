@@ -25,6 +25,15 @@ export const CATEGORIES = [
     intro: 'Detail event Free Constellation. Informasinya sama dengan bagian Event Terbaru.',
     type: 'event',
     groups: [],
+    events: events.filter((e) => e.id === 'free-constellation-event'),
+  },
+  {
+    id: 'event-terbaru',
+    label: 'Event Terbaru',
+    title: 'Event Terbaru',
+    intro: 'Daftar event terbaru SHIRO.',
+    type: 'event',
+    groups: [],
     events,
   },
 ];

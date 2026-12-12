@@ -1,7 +1,7 @@
 import { item, special, pkg } from './helpers.js';
 
-// Sumber: "# Explore". Persentase "hemat -+ 9%" pada Inazuma, Sumeru Forest, dan Sumeru Desert
-// tidak jelas di sumber sehingga discount dibiarkan null (tidak ditampilkan).
+// Sumber: "# Explore". Inazuma, Sumeru Forest, dan Sumeru Desert tertulis "hemat -+ 9%",
+// ditampilkan sebagai "Hemat ±9%". Ubah ke angka pasti jika bukan ±9%.
 export const explore = {
   id: 'explore',
   label: 'Explore',
@@ -30,14 +30,14 @@ export const explore = {
         item('Narukami Island', 75000), item('Yashiori Island', 80000), item('Watatsumi Island', 75000),
         item('Seirai Island', 80000), item('Tsurumi Island', 75000), item('Kannazuka', 75000),
         special('Enkanomiya', 120000),
-        pkg('ALL IN', 525000, '9'),
+        pkg('ALL IN', 525000, '±9'),
       ],
     },
     {
       id: 'sumeru-forest', name: 'Sumeru Forest', entries: [
         item('Lokapala Jungle', 80000), item('Avidya Forest', 75000), item('Vissudha Field', 80000),
         item('Ardravi Valley', 80000), item('Ashavan Realm', 90000), item('Vanarana', 150000),
-        pkg('ALL IN', 500000, '9'),
+        pkg('ALL IN', 500000, '±9'),
       ],
     },
     {
@@ -45,7 +45,7 @@ export const explore = {
         item('Lost Nursery', 80000), item('Land of Lower Setekh', 80000), item('Land of Upper Setekh', 80000),
         item('Hypostyle Desert', 100000), item('Desert of Hadramaveth', 100000), item('Gavireh Lajavard', 90000),
         item('Realm of Farakhkert', 80000),
-        pkg('ALL IN', 550000, '9'),
+        pkg('ALL IN', 550000, '±9'),
       ],
     },
     {

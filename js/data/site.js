@@ -18,5 +18,7 @@ export const CONTACT = {
   CONTACT_URL: '',       // tautan kontak alternatif, contoh: link Telegram
   SOCIAL_LINKS: [
     { label: 'TikTok @yoshii.nnsi', url: 'https://www.tiktok.com/@yoshii.nnsi' },
+    { label: 'Grup WhatsApp', url: 'https://chat.whatsapp.com/BlsZ1hjjHT3LwVNC4F7Abp?s=cl&p=a&iam=2' },
+    { label: 'Channel WhatsApp', url: 'https://whatsapp.com/channel/0029VbCTWt2CMY0DeYtkyD08' },
   ],
 };
