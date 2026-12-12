@@ -16,7 +16,7 @@ function renderRows(rows = []) {
     </li>`).join('')}</ul>`;
 }
 
-function renderEntry(e, depth = 0) {
+function renderEntry(e, depth = 0, i = 0) {
   const kind = e.kind || 'item';
   let tag = '';
   if (kind === 'special') tag = '<span class="tag tag-special">Khusus</span>';
@@ -29,7 +29,7 @@ function renderEntry(e, depth = 0) {
   const children = (e.children || []).map((c) => renderEntry(c, depth + 1)).join('');
 
   return `
-  <li class="entry kind-${kind} depth-${depth}">
+  <li class="entry kind-${kind} depth-${depth}" style="--i:${i}">
     <div class="entry-head">
       <div class="entry-name"><span>${esc(e.name)}</span>${tag}</div>
       ${price || save ? `<div class="entry-price">${price}${save}</div>` : ''}
@@ -48,7 +48,7 @@ function renderGroup(cat, group, index) {
       <span class="group-meta">${count} item</span>
       <span class="chev">${icon('chevron-down', { size: 18 })}</span>
     </summary>
-    <ul class="entries">${group.entries.map((e) => renderEntry(e)).join('')}</ul>
+    <ul class="entries">${group.entries.map((e, i) => renderEntry(e, 0, i)).join('')}</ul>
   </details>`;
 }
 
@@ -57,7 +57,7 @@ export function renderEventCard(list = events) {
     const [w, h] = ev.imageSize || [1200, 675];
     const hasBody = (ev.items?.length || 0) + (ev.pricing?.length || 0) > 0;
     return `
-  <article class="event-card${ev.image ? ' has-media' : ''}">
+  <article class="event-card${ev.image ? ' has-media' : ''}" data-tilt>
     ${ev.image ? `
     <figure class="event-media" style="aspect-ratio: ${w} / ${h}">
       <img src="${esc(ev.image)}" alt="${esc(ev.imageAlt || ev.title)}" width="${w}" height="${h}" loading="lazy" decoding="async">
@@ -109,18 +109,18 @@ export function renderPanel(cat) {
     : '';
   return `
   <div class="panel-intro">${esc(cat.intro)}</div>
-  <div class="group-list">${groups}</div>
+  <div class="group-list" data-stagger>${groups}</div>
   ${notes}`;
 }
 
 export function renderStellar() {
   const s = stellarCard;
   return `
-  <div class="stellar-visual">
+  <div class="stellar-visual" data-tilt>
     <img src="${esc(s.image)}" alt="${esc(s.imageAlt)}" width="1600" height="900" loading="lazy" decoding="async">
   </div>
   <div class="stellar-info">
-    <ul class="tiers">
+    <ul class="tiers" data-stagger>
       ${s.tiers.map((t) => `
       <li class="tier">
         <div class="tier-stamps">${t.stamps}<span> stamp</span></div>
@@ -130,7 +130,7 @@ export function renderStellar() {
         </div>
       </li>`).join('')}
     </ul>
-    <ul class="stellar-rules">
+    <ul class="stellar-rules" data-stagger>
       ${s.rules.map((r) => `<li>${icon('check', { size: 16 })}<span>${esc(r)}</span></li>`).join('')}
     </ul>
   </div>`;

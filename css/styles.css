@@ -199,7 +199,7 @@ ul { padding: 0; list-style: none; }
 
 /* ---------- Section ---------- */
 .section { padding: 72px 0; }
-.section-alt { background: var(--surface); border-block: 1px solid var(--border); }
+.section-alt { background: var(--section-alt); border-block: 1px solid var(--border); }
 .section-head { margin-bottom: 28px; max-width: 720px; }
 .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
 .section-title { font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; color: var(--text); }
@@ -461,3 +461,175 @@ ul { padding: 0; list-style: none; }
 .countdown-units strong { display: block; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text); }
 .countdown-units span { font-size: 12px; color: var(--muted); }
 .countdown-ended { font-weight: 700; color: var(--muted); }
+
+/* ==========================================================================
+   ANIMASI & INTERAKSI
+   Semua animasi dinonaktifkan untuk pengguna yang memilih reduced motion.
+   ========================================================================== */
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes charIn { from { opacity: 0; transform: translateY(42px) rotate(6deg); } to { opacity: 1; transform: none; } }
+@keyframes drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(2%, -2%, 0) scale(1.06); } }
+@keyframes shine { to { transform: translateX(120%); } }
+@keyframes spin { from { transform: rotate(-120deg) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ripple { from { transform: scale(0); opacity: .35; } to { transform: scale(1); opacity: 0; } }
+@keyframes tick { from { transform: translateY(-45%); opacity: .25; } to { transform: none; opacity: 1; } }
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+
+/* Intro hero: dimainkan ulang setiap hero masuk ke layar (class .is-in) */
+.hero .ch, .hero-logos img, .hero-sub, .hero-tagline, .hero-desc, .hero-ctas, .hero-hours { opacity: 0; }
+.hero .ch { display: inline-block; }
+.hero.is-in .ch { animation: charIn .8s var(--ease-out) forwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.hero.is-in .hero-logos img { animation: rise .8s var(--ease-out) forwards; }
+.hero.is-in .hero-logos img:nth-child(2) { animation-delay: .12s; }
+.hero.is-in .hero-logos img:nth-child(3) { animation-delay: .24s; }
+.hero.is-in .hero-sub { animation: rise .8s var(--ease-out) forwards; animation-delay: .5s; }
+.hero.is-in .hero-tagline { animation: rise .8s var(--ease-out) forwards; animation-delay: .6s; }
+.hero.is-in .hero-desc { animation: rise .8s var(--ease-out) forwards; animation-delay: .7s; }
+.hero.is-in .hero-ctas { animation: rise .8s var(--ease-out) forwards; animation-delay: .8s; }
+.hero.is-in .hero-hours { animation: rise .8s var(--ease-out) forwards; animation-delay: .9s; }
+
+/* Stagger: anak elemen muncul berurutan */
+[data-stagger] > * { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-stagger].is-visible > * { opacity: 1; transform: none; }
+
+/* Indikator tab yang bergeser */
+.tabs { position: relative; }
+.tab-indicator {
+  position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none;
+  border-radius: 11px; background: var(--accent);
+  box-shadow: 0 6px 16px rgba(44, 107, 175, 0.2);
+  transition: transform .5s var(--ease-out), width .5s var(--ease-out), height .5s var(--ease-out);
+}
+.tab { position: relative; z-index: 1; }
+.tab[aria-selected='true'] { background: transparent; color: var(--on-accent); box-shadow: none; }
+
+/* Panel & entri: naik bertahap saat grup dibuka */
+.group[open] > .entries > .entry { animation: rise .5s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 35ms); }
+.entry { transition: background-color .25s ease; }
+.entry:hover { background: var(--accent-soft); }
+.entry-name { transition: transform .25s var(--ease-out); }
+.entry:hover > .entry-head .entry-name { transform: translateX(4px); }
+
+/* Baris paket: kilatan saat hover */
+.kind-package { position: relative; overflow: hidden; }
+.kind-package::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.kind-package:hover::after { animation: shine .9s var(--ease-out); }
+
+/* Hasil pencarian masuk bertahap */
+.result-list li { animation: rise .4s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
+.result { transition: border-color .2s ease, transform .25s var(--ease-out), background-color .2s ease; }
+.result:hover { background: var(--surface-2); }
+
+/* Kartu event & stellar: zoom gambar saat hover */
+.event-media { overflow: hidden; }
+.event-media img { transition: transform .8s var(--ease-out); }
+.event-card:hover .event-media img { transform: scale(1.04); }
+.event-card, .stellar-visual, .hero-panel { transform-style: preserve-3d; will-change: transform; }
+.tier { transition: transform .3s var(--ease-out), border-color .3s ease; }
+.tier:hover { transform: translateX(6px); border-color: var(--border-strong); }
+
+/* Tombol: ripple dan magnet */
+.btn { position: relative; overflow: hidden; }
+.btn[data-magnetic] { transition: transform .35s var(--ease-out), background-color .2s ease, box-shadow .2s ease; }
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, .45);
+  transform: scale(0); animation: ripple .6s ease-out forwards;
+}
+
+/* Hitung mundur: angka berganti dengan animasi */
+.countdown-units strong { display: inline-block; }
+.countdown-units strong.tick { animation: tick .4s var(--ease-out); }
+
+/* Ikon tema berputar */
+#theme-icon { display: inline-grid; }
+#theme-icon.spin { animation: spin .5s var(--ease-out); }
+.icon-btn { transition: transform .25s var(--ease-out), background-color .2s ease, border-color .2s ease; }
+.icon-btn:hover { transform: translateY(-1px); }
+
+/* Chevron grup sedikit lebih hidup */
+.group summary:hover .chev { transform: translateY(2px); }
+.group[open] summary:hover .chev { transform: rotate(180deg) translateY(-2px); }
+
+/* Reduced motion: matikan semua */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .ch, .hero-logos img, .hero-sub, .hero-tagline, .hero-desc, .hero-ctas, .hero-hours,
+  .group[open] > .entries > .entry, .result-list li, .kind-package:hover::after,
+  .countdown-units strong.tick, #theme-icon.spin, .hero::before, .ripple {
+    animation: none !important;
+  }
+  .hero-title .ch { opacity: 1; transform: none; }
+  [data-stagger] > * { opacity: 1; transform: none; transition: none; }
+  .tab-indicator { transition: none; }
+}
+
+/* ==========================================================================
+   BACKGROUND
+   Gradasi yang bergeser pelan + partikel canvas yang saling terhubung (js/bg-particles.js).
+   Warna mengikuti palet Shiro untuk tema gelap dan terang.
+   ========================================================================== */
+.bg-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.bg-gradient, .bg-gradient::after {
+  position: absolute; inset: 0;
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+.bg-gradient { background: linear-gradient(-45deg, #0C1B33, #102340, #163057, #102340); }
+.bg-gradient::after {
+  content: ''; opacity: 0; transition: opacity .35s ease;
+  background: linear-gradient(-45deg, #F3F6FB, #E8EEF7, #DCE6F4, #E8EEF7);
+}
+:root[data-theme='light'] .bg-gradient::after { opacity: 1; }
+.bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ==========================================================================
+   BURGER: tiga garis berubah menjadi X
+   ========================================================================== */
+.menu-btn .burger { position: relative; display: block; width: 18px; height: 14px; }
+.menu-btn .burger i {
+  position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform .35s var(--ease-out), opacity .2s ease, top .35s var(--ease-out);
+}
+.menu-btn .burger i:nth-child(1) { top: 0; }
+.menu-btn .burger i:nth-child(2) { top: 6px; }
+.menu-btn .burger i:nth-child(3) { top: 12px; }
+.menu-btn:hover .burger i:nth-child(2) { transform: translateX(3px); }
+.menu-btn[aria-expanded='true'] .burger i:nth-child(1) { top: 6px; transform: rotate(45deg); }
+.menu-btn[aria-expanded='true'] .burger i:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+.menu-btn[aria-expanded='true'] .burger i:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+.menu-btn:active { transform: scale(.94); }
+
+/* Menu mobile: panel turun, lalu link muncul bertahap. Saat tutup, panel naik pelan. */
+.mobile-menu.closing { animation: menuOut .22s ease forwards; }
+@keyframes menuOut { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes navIn { to { opacity: 1; transform: none; } }
+.mobile-menu li { opacity: 0; transform: translateX(-14px); }
+.mobile-menu:not([hidden]):not(.closing) li { animation: navIn .45s var(--ease-out) forwards; }
+.mobile-menu li:nth-child(1) { animation-delay: 60ms !important; }
+.mobile-menu li:nth-child(2) { animation-delay: 110ms !important; }
+.mobile-menu li:nth-child(3) { animation-delay: 160ms !important; }
+.mobile-menu li:nth-child(4) { animation-delay: 210ms !important; }
+.mobile-menu li:nth-child(5) { animation-delay: 260ms !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .ch, .hero-logos img, .hero-sub, .hero-tagline, .hero-desc, .hero-ctas, .hero-hours,
+  .mobile-menu li { opacity: 1 !important; transform: none !important; }
+  .mobile-menu.closing, .bg-gradient, .bg-gradient::after, .menu-btn .burger i { animation: none !important; transition: none !important; }
+}
+
+/* Section alternatif semi transparan: background tetap terlihat di baliknya */
+:root, :root[data-theme='dark'] { --section-alt: rgba(22, 41, 74, .62); }
+:root[data-theme='light'] { --section-alt: rgba(255, 255, 255, .58); }

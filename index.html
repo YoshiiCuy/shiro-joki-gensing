@@ -17,6 +17,7 @@
   <script src="js/theme-init.js"></script>
 </head>
 <body>
+  <div class="bg-fx" aria-hidden="true"><div class="bg-gradient"></div><canvas class="bg-canvas"></canvas></div>
   <a class="skip-link" href="#main">Lewati ke konten</a>
 
   <header class="site-header">
@@ -39,7 +40,7 @@
           <span id="theme-icon" data-icon="sun" data-size="20"></span>
         </button>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
-          <span data-icon="menu" data-size="20"></span>
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </div>
     </nav>
@@ -70,7 +71,7 @@
           <p class="hero-tagline">“Your Progress, Our Priority.”</p>
           <p class="hero-desc">Layanan joki Genshin Impact dengan daftar harga transparan, pengerjaan terorganisasi, dan pelayanan yang mengutamakan keamanan akun.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#pricelist">
+            <a class="btn btn-primary" href="#pricelist" data-magnetic>
               Explore Pricelist <span data-icon="arrow-right" data-size="18"></span>
             </a>
             <a class="btn btn-ghost" data-contact hidden>
@@ -80,7 +81,7 @@
           <p class="hero-hours"><span data-icon="clock" data-size="16"></span> Admin online 07.00–23.00 WIB</p>
         </div>
 
-        <div class="hero-panel" data-reveal>
+        <div class="hero-panel" data-reveal data-tilt>
           <p class="hero-panel-title">Pilih kategori langsung</p>
           <div class="hero-cats" id="hero-cats"></div>
         </div>
@@ -144,7 +145,7 @@
           <p class="eyebrow">Ketentuan</p>
           <h2 id="terms-title" class="section-title">Terms &amp; Conditions</h2>
         </header>
-        <div class="terms-grid" id="terms-body" data-reveal></div>
+        <div class="terms-grid" id="terms-body" data-reveal data-stagger></div>
       </div>
     </section>
 
@@ -215,5 +216,6 @@
   </button>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/bg-particles.js"></script>
 </body>
 </html>

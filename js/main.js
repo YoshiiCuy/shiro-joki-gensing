@@ -5,6 +5,7 @@ import { esc } from './format.js';
 import { initTheme } from './theme.js';
 import { renderPanel, renderStellar, renderTerms, renderEventCard } from './render.js';
 import { buildIndex, search } from './search.js';
+import { initMotion, refreshStagger, updateTabIndicator } from './motion.js';
 
 const CAT_ICONS = {
   'explore': 'map',
@@ -94,6 +95,7 @@ function renderPricelist() {
 }
 
 function selectCategory(id, { scrollTab = true } = {}) {
+  const wasHidden = $(`#panel-${id}`)?.hidden;
   const tabs = $$('.tab', tabsEl());
   tabs.forEach((t) => {
     const active = t.dataset.cat === id;
@@ -102,6 +104,8 @@ function selectCategory(id, { scrollTab = true } = {}) {
     if (active && scrollTab) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   });
   $$('.panel', panelsEl()).forEach((p) => { p.hidden = p.id !== `panel-${id}`; });
+  updateTabIndicator();
+  if (wasHidden) refreshStagger($(`#panel-${id}`));
 }
 
 function setupTabs() {
@@ -160,7 +164,7 @@ function setupSearch() {
       <p class="results-count">${hits.length}${hits.length === 40 ? '+' : ''} hasil</p>
       <ul class="result-list">
         ${hits.map((h, i) => `
-        <li>
+        <li style="--i:${i}">
           <button class="result" data-i="${i}" data-cat="${h.catId}" data-group="${h.groupId ?? ''}">
             <span class="result-cat">${esc(h.catLabel)}${h.groupName ? ` · ${esc(h.groupName)}` : ''}</span>
             <span class="result-name">${esc(h.name)}</span>
@@ -228,9 +232,20 @@ function setupNav() {
   const setMenu = (open) => {
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-    menuBtn.innerHTML = icon(open ? 'x' : 'menu', { size: 20 });
-    menu.hidden = !open;
     document.body.classList.toggle('menu-open', open);
+    if (open) {
+      menu.classList.remove('closing');
+      menu.hidden = false;
+    } else if (!menu.hidden) {
+      menu.classList.add('closing');
+      const done = (e) => {
+        if (e.target !== menu) return;
+        menu.hidden = true;
+        menu.classList.remove('closing');
+        menu.removeEventListener('animationend', done);
+      };
+      menu.addEventListener('animationend', done);
+    }
   };
   menuBtn.addEventListener('click', () => setMenu(menu.hidden));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
@@ -273,13 +288,9 @@ function setupReveal() {
     items.forEach((el) => el.classList.add('is-visible'));
     return;
   }
+  // Dimainkan ulang setiap elemen masuk ke layar
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add('is-visible');
-        io.unobserve(en.target);
-      }
-    });
+    entries.forEach((en) => en.target.classList.toggle('is-visible', en.isIntersecting));
   }, { threshold: 0.12 });
   items.forEach((el) => io.observe(el));
 }
@@ -310,7 +321,12 @@ function setupCountdowns() {
       const h = Math.floor((total % 86400) / 3600);
       const m = Math.floor((total % 3600) / 60);
       const sec = total % 60;
-      const set = (k, v) => { box.querySelector(`[data-u="${k}"]`).textContent = String(v).padStart(2, '0'); };
+      // Hanya tulis jika nilai berubah, supaya animasi hanya jalan saat satuannya bergeser
+      const set = (k, v) => {
+        const el = box.querySelector(`[data-u="${k}"]`);
+        const val = String(v).padStart(2, '0');
+        if (el.textContent !== val) el.textContent = val;
+      };
       set('d', d); set('h', h); set('m', m); set('s', sec);
     });
   };
@@ -334,6 +350,7 @@ function init() {
   setupReveal();
   renderFooter();
   setupCountdowns();
+  initMotion();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
