@@ -325,7 +325,7 @@ function init() {
   renderPricelist();
   setupTabs();
   setupSearch();
-  $('#event-body').innerHTML = renderEventCard();
+  $('#event-body').innerHTML = `<div class="event-wrap">${renderEventCard()}</div>`;
   $('#stellar-body').innerHTML = renderStellar();
   $('#terms-body').innerHTML = renderTerms();
   renderContact();
