@@ -217,8 +217,8 @@ ul { padding: 0; list-style: none; }
   box-shadow: var(--shadow); display: grid;
 }
 .event-content { display: grid; gap: 20px; padding: 26px; }
-.event-media { margin: 0; background: var(--surface-2); border-bottom: 1px solid var(--border); }
-.event-media img { width: 100%; height: auto; aspect-ratio: 1200 / 677; object-fit: cover; }
+.event-media { margin: 0; width: 100%; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.event-media img { width: 100%; height: 100%; object-fit: cover; }
 .event-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent); }
 .event-badge {
   display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
@@ -236,9 +236,8 @@ ul { padding: 0; list-style: none; }
 @media (min-width: 720px) {
   .event-content { padding: 32px; }
   .event-pricing { grid-template-columns: 1fr 1fr; }
-  .event-card.has-media { grid-template-columns: 1.1fr 1fr; }
-  .event-card.has-media .event-media { border-bottom: 0; border-right: 1px solid var(--border); }
-  .event-card.has-media .event-media img { height: 100%; aspect-ratio: auto; }
+  .event-media { max-height: 460px; }
+  .event-media img { height: 100%; }
 }
 
 /* ---------- Pricelist ---------- */
@@ -450,3 +449,15 @@ ul { padding: 0; list-style: none; }
   .depth-1 { padding-left: 22px; }
   .tabs { margin-inline: -4px; }
 }
+
+/* ---------- Hitung mundur event ---------- */
+.countdown {
+  display: grid; gap: 12px; padding: 16px; border-radius: 16px;
+  background: var(--accent-soft); border: 1px solid var(--border-strong);
+}
+.countdown-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.countdown-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.countdown-units > div { background: var(--surface); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.countdown-units strong { display: block; font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text); }
+.countdown-units span { font-size: 12px; color: var(--muted); }
+.countdown-ended { font-weight: 700; color: var(--muted); }
