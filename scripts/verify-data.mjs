@@ -13,7 +13,7 @@ const ok = (msg) => console.log('✓ ' + msg);
 const walk = (entries, path) => {
   for (const e of entries) {
     if (e.kind !== 'sub' && typeof e.price !== 'number') fail(`Harga tidak numerik: ${path} > ${e.name}`);
-    if (e.discount && !/^\d+(,\d+)?$/.test(e.discount)) fail(`Format diskon aneh: ${path} > ${e.name} (${e.discount})`);
+    if (e.discount && !/^±?\d+(,\d+)?$/.test(e.discount)) fail(`Format diskon aneh: ${path} > ${e.name} (${e.discount})`);
     if (e.children) walk(e.children, `${path} > ${e.name}`);
     for (const r of e.rows || []) {
       if (typeof r.price !== 'number') fail(`Baris tanpa harga: ${path} > ${e.name} > ${r.label}`);
@@ -26,7 +26,7 @@ for (const cat of CATEGORIES) {
 ok(`Struktur ${CATEGORIES.length} kategori diperiksa`);
 
 // 2. Jumlah kategori dan grup sesuai brief
-const expected = ['Explore', 'Oculi', 'Ascend Monument', 'Quest', 'TCG', 'Fishing', 'Ascend', 'Rawat Akun', 'Free Constellation Event'];
+const expected = ['Explore', 'Oculi', 'Ascend Monument', 'Quest', 'TCG', 'Fishing', 'Ascend', 'Rawat Akun', 'Free Constellation Event', 'Event Terbaru'];
 const labels = CATEGORIES.map((c) => c.label);
 expected.forEach((l, i) => labels[i] === l ? null : fail(`Urutan kategori salah di posisi ${i}: ${labels[i]}`));
 ok('Urutan kategori sesuai brief');
