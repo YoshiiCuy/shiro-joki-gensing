@@ -31,7 +31,7 @@ function hydrateIcons() {
 /* ---------- Kontak ---------- */
 function contactHref() {
   if (CONTACT.WHATSAPP_NUMBER) {
-    const msg = encodeURIComponent('Hallo min, saya ingin bertanya tentang pricelist joki Genshin Impact. :v');
+    const msg = encodeURIComponent('Halo admin SHIRO, saya ingin bertanya tentang pricelist joki Genshin Impact.');
     return `https://wa.me/${CONTACT.WHATSAPP_NUMBER}?text=${msg}`;
   }
   return CONTACT.CONTACT_URL || '';
@@ -292,6 +292,32 @@ function renderFooter() {
   if (year) year.textContent = new Date().getFullYear();
 }
 
+/* ---------- Hitung mundur event ---------- */
+function setupCountdowns() {
+  const boxes = $$('.countdown[data-ends-at]');
+  if (!boxes.length) return;
+  const tick = () => {
+    const now = Date.now();
+    boxes.forEach((box) => {
+      const end = new Date(box.dataset.endsAt).getTime();
+      const diff = end - now;
+      const ended = !(diff > 0);
+      box.querySelector('.countdown-units').hidden = ended;
+      box.querySelector('.countdown-ended').hidden = !ended;
+      if (ended) return;
+      const total = Math.floor(diff / 1000);
+      const d = Math.floor(total / 86400);
+      const h = Math.floor((total % 86400) / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const sec = total % 60;
+      const set = (k, v) => { box.querySelector(`[data-u="${k}"]`).textContent = String(v).padStart(2, '0'); };
+      set('d', d); set('h', h); set('m', m); set('s', sec);
+    });
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
 /* ---------- Start ---------- */
 function init() {
   hydrateIcons();
@@ -307,6 +333,7 @@ function init() {
   setupNav();
   setupReveal();
   renderFooter();
+  setupCountdowns();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

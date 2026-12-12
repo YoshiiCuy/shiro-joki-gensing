@@ -6,6 +6,8 @@ export function buildIndex() {
   const index = [];
   for (const cat of CATEGORIES) {
     if (cat.type === 'event') {
+      // Setiap event hanya diindeks sekali, di kategori Event Terbaru
+      if (cat.id !== 'event-terbaru') continue;
       for (const ev of cat.events) {
         index.push({
           catId: cat.id, catLabel: cat.label, groupId: null, groupName: 'Event',

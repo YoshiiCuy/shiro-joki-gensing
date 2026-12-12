@@ -53,29 +53,45 @@ function renderGroup(cat, group, index) {
 }
 
 export function renderEventCard(list = events) {
-  return list.map((ev) => `
+  return list.map((ev) => {
+    const [w, h] = ev.imageSize || [1200, 675];
+    const hasBody = (ev.items?.length || 0) + (ev.pricing?.length || 0) > 0;
+    return `
   <article class="event-card${ev.image ? ' has-media' : ''}">
     ${ev.image ? `
-    <figure class="event-media">
-      <img src="${esc(ev.image)}" alt="${esc(ev.imageAlt || ev.title)}" width="1200" height="677" loading="lazy" decoding="async">
+    <figure class="event-media" style="aspect-ratio: ${w} / ${h}">
+      <img src="${esc(ev.image)}" alt="${esc(ev.imageAlt || ev.title)}" width="${w}" height="${h}" loading="lazy" decoding="async">
     </figure>` : ''}
     <div class="event-content">
       <div class="event-head">
         <span class="event-badge">${icon('gift', { size: 16 })} Event Terbaru</span>
         <h3>${esc(ev.title)}</h3>
       </div>
+      ${ev.endsAt ? `
+      <div class="countdown" data-ends-at="${esc(ev.endsAt)}" aria-live="off">
+        <span class="countdown-label">${icon('clock', { size: 16 })} Sisa waktu</span>
+        <div class="countdown-units">
+          <div><strong data-u="d">--</strong><span>hari</span></div>
+          <div><strong data-u="h">--</strong><span>jam</span></div>
+          <div><strong data-u="m">--</strong><span>menit</span></div>
+          <div><strong data-u="s">--</strong><span>detik</span></div>
+        </div>
+        <p class="countdown-ended" hidden>Event telah berakhir</p>
+      </div>` : ''}
+      ${hasBody ? `
       <ul class="event-items">
-        ${ev.items.map((t) => `<li>${icon('check', { size: 16 })}<span>${esc(t)}</span></li>`).join('')}
+        ${(ev.items || []).map((t) => `<li>${icon('check', { size: 16 })}<span>${esc(t)}</span></li>`).join('')}
       </ul>
       <dl class="event-pricing">
-        ${ev.pricing.map((p) => `
+        ${(ev.pricing || []).map((p) => `
         <div>
           <dt>${esc(p.label)}</dt>
           <dd>${esc(p.value)}</dd>
         </div>`).join('')}
-      </dl>
+      </dl>` : ''}
     </div>
-  </article>`).join('');
+  </article>`;
+  }).join('');
 }
 
 export function renderPanel(cat) {
