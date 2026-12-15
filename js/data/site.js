@@ -20,5 +20,6 @@ export const CONTACT = {
     { label: 'TikTok @yoshii.nnsi', url: 'https://www.tiktok.com/@yoshii.nnsi' },
     { label: 'Grup WhatsApp', url: 'https://chat.whatsapp.com/BlsZ1hjjHT3LwVNC4F7Abp?s=cl&p=a&iam=2' },
     { label: 'Channel WhatsApp', url: 'https://whatsapp.com/channel/0029VbCTWt2CMY0DeYtkyD08' },
+    { label: 'SociaBuzz @yoshicuy', url: 'https://sociabuzz.com/yoshicuy' },
   ],
 };
