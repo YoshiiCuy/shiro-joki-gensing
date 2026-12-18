@@ -16,18 +16,34 @@ export const events = [
     ],
   },
   {
-    id: 'pertahanan-total-menentang-penghakiman-lalim',
-    title: 'Pertahanan Total: Menentang Penghakiman Lalim',
-    image: 'public/images/events/pertahanan-total-menentang-penghakiman-lalim.jpg',
-    imageAlt: 'Banner event Pertahanan Total: Menentang Penghakiman Lalim',
-    imageSize: [1013, 382],
-    // Akhir event. Diatur dari sisa waktu 3 hari 10 jam pada saat update ini.
+    id: 'tempat-akar-kristal-tumbuh-mendalam',
+    title: 'Tempat Akar Kristal Tumbuh Mendalam',
+    image: 'public/images/events/tempat-akar-kristal-tumbuh-mendalam.jpg',
+    imageAlt: 'Tampilan Preview Event Tempat Akar Kristal Tumbuh Mendalam di Snezhnaya',
+    imageSize: [1200, 430],
+    // Akhir event. Diatur dari sisa waktu 37 hari pada saat update ini (18 Des 2026, 19.57 WIB).
     // Ubah nilai ini jika jadwal event berbeda (format ISO dengan zona waktu WIB).
-    endsAt: '2026-12-15T23:34:00+07:00',
-    items: [],
+    endsAt: '2027-01-24T19:57:00+07:00',
+    items: [
+      'Free daily + spend resin (bisa request)',
+    ],
     pricing: [
-      { label: 'Harga event', value: '17k' },
-      { label: 'Dengan Archon Quest 7.2', value: '35k' },
+      { label: 'Harga event', value: '250k' },
+    ],
+  },
+  {
+    id: 'pencarian-kebenaran-unik',
+    title: 'Pencarian Kebenaran Unik',
+    image: 'public/images/events/pencarian-kebenaran-unik.jpg',
+    imageAlt: 'Tampilan Preview Event Pencarian Kebenaran Unik di Fontaine',
+    imageSize: [1200, 434],
+    // Akhir event. Diatur dari sisa waktu 9 hari 5 jam pada saat update ini (18 Des 2026, 19.57 WIB).
+    endsAt: '2026-12-28T00:57:00+07:00',
+    items: [
+      'Free daily',
+    ],
+    pricing: [
+      { label: 'Harga event', value: '20k' },
     ],
   },
 ];
