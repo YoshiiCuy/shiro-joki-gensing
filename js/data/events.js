@@ -46,4 +46,17 @@ export const events = [
       { label: 'Harga event', value: '20k' },
     ],
   },
+  {
+    id: 'dunia-yang-ia-cintai',
+    title: 'Dunia yang Ia Cintai',
+    image: 'public/images/events/dunia-yang-ia-cintai.jpg',
+    imageAlt: 'Tampilan Preview Event Dunia yang Ia Cintai, Quest Archon',
+    imageSize: [1100, 477],
+    // Akhir event. Diatur dari sisa waktu 38 hari pada saat update ini (19 Dec 2026, 12.22 WIB).
+    endsAt: '2027-01-26T12:22:00+07:00',
+    items: [],
+    pricing: [
+      { label: 'Harga event', value: '30k' },
+    ],
+  },
 ];
