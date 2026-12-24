@@ -51,7 +51,7 @@ Semua harga, layanan, event, dan ketentuan ada di `js/data/`. Komponen UI tidak 
 | `fishing.js` | The Catch, End of the Line, Fleuve Cendre Ferryman, Achievement 2000 Fishes |
 | `ascend.js` | Character, Talent, Weapon B5, Weapon B4 |
 | `rawat-akun.js` | Paket rawat akun dan catatannya |
-| `events.js` | Free Constellation Event (satu sumber untuk seluruh situs) |
+| `events.js` | Free Constellation Event, Tempat Akar Kristal Tumbuh Mendalam, Pencarian Kebenaran Unik, Dunia yang Ia Cintai (satu sumber untuk seluruh situs) |
 | `stellar.js` | Aturan Stellar Card |
 | `terms.js` | Terms & Conditions |
 | `site.js` | Konfigurasi situs dan kontak |

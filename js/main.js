@@ -92,6 +92,17 @@ function renderPricelist() {
       <h3 class="panel-title">${esc(c.title)}</h3>
       ${renderPanel(c)}
     </section>`).join('');
+
+  // Judul dan pengantar dibungkus agar tampil sebagai satu panel kaca
+  $$('.panel', panelsEl()).forEach((panel) => {
+    const title = $('.panel-title', panel);
+    const intro = $('.panel-intro', panel);
+    if (!title || !intro) return;
+    const head = document.createElement('div');
+    head.className = 'panel-head';
+    title.before(head);
+    head.append(title, intro);
+  });
 }
 
 function selectCategory(id, { scrollTab = true } = {}) {
