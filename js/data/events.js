@@ -32,20 +32,22 @@ export const events = [
     ],
   },
   {
-    id: 'pencarian-kebenaran-unik',
-    title: 'Pencarian Kebenaran Unik',
-    image: 'public/images/events/pencarian-kebenaran-unik.jpg',
-    imageAlt: 'Tampilan Preview Event Pencarian Kebenaran Unik di Fontaine',
-    imageSize: [1200, 434],
-    // Akhir event. Diatur dari sisa waktu 9 hari 5 jam pada saat update ini (18 Des 2026, 19.57 WIB).
-    endsAt: '2026-12-28T00:57:00+07:00',
-    items: [
-      'Free daily',
-    ],
-    pricing: [
-      { label: 'Harga event', value: '20k' },
-    ],
-  },
+  id: 'senandung-angin-dan-nama-bunga',
+  title: 'Senandung Angin dan Nama Bunga',
+  image: 'public/images/events/senandung-angin-dan-nama-bunga.png',
+  imageAlt: 'Tampilan Preview Event Senandung Angin dan Nama Bunga',
+  imageSize: [1200, 434],
+
+// Akhir event: 17 hari dari 31 Desember 2026, 23.44 WIB.
+endsAt: '2027-01-17T23:44:00+07:00',
+
+  items: [
+    'Free daily',
+  ],
+  pricing: [
+    { label: 'Harga event', value: '25k' },
+  ],
+},
   {
     id: 'dunia-yang-ia-cintai',
     title: 'Dunia yang Ia Cintai',
