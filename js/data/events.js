@@ -34,7 +34,7 @@ export const events = [
   {
   id: 'senandung-angin-dan-nama-bunga',
   title: 'Senandung Angin dan Nama Bunga',
-  image: 'public/images/events/senandung-angin-dan-nama-bunga.png',
+  image: 'public/images/events/senandung-angin-dan-nama-bunga.jpg',
   imageAlt: 'Tampilan Preview Event Senandung Angin dan Nama Bunga',
   imageSize: [1200, 434],
 
